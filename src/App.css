@@ -1,32 +1,165 @@
-.App {
+/* =============================================================
+   見た目の設定
+   まずは :root の色を変えるだけで、全体の雰囲気を変えられます。
+   ============================================================= */
+:root {
+  --accent: #cf9b48;      /* メインカラー（ボタンなど） */
+  --danger: #d9534f;      /* 削除ボタン */
+  --bg: #faf7f2;          /* 背景 */
+  --card: #ffffff;        /* カード・一覧の背景 */
+  --text: #333333;
+  --muted: #888888;
+  --radius: 10px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.center {
   text-align: center;
-  margin-top: 15rem;
+  margin-top: 30vh;
 }
 
-p {
-  font-size: 1.3rem;
-  font-weight: 600;
+/* ---------- ヘッダー・タブ ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header h1 {
+  font-size: 1.8rem;
+  margin: 8px 0;
+}
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 24px 0 8px;
 }
 
-h1 {
-  font-size: 3rem;
-}
-
-img {
-  border-radius: 50%;
-  width: 150px;
-  height: 150px;
-}
-
+/* ---------- ボタン ---------- */
 button {
-  margin-top: 14px;
-  padding: 7px 40px;
+  padding: 8px 18px;
   border: none;
-  border-radius: 10px;
-  box-shadow: 1px 5px 10px #626262;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
   cursor: pointer;
-  background-color: #cf9b48;
-  color: white;
-  font-weight: 800;
-  font-size: 1.2rem;
+}
+button.secondary {
+  background: #fff;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+button.danger {
+  background: var(--danger);
+}
+
+/* ---------- フォーム ---------- */
+.word-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.word-form input {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+}
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- 単語一覧 ---------- */
+.word-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.word-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.word-text {
+  display: flex;
+  flex-direction: column;
+}
+.word-text small {
+  color: var(--muted);
+}
+.word-actions {
+  display: flex;
+  gap: 6px;
+}
+.empty {
+  color: var(--muted);
+}
+
+/* ---------- 学習（フラッシュカード） ---------- */
+.study {
+  text-align: center;
+}
+.progress {
+  color: var(--muted);
+}
+.flashcard {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.flashcard.flipped {
+  background: #fff8ec;
+}
+.card-main {
+  font-size: 2rem;
+}
+.card-sub {
+  color: var(--muted);
+  font-weight: 400;
+}
+.card-hint {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.study-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
 }
