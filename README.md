@@ -1,70 +1,71 @@
-# Getting Started with Create React App
+# WordDeck（単語帳アプリ）
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React（Create React App）で作ったシンプルな単語帳アプリの枠組みです。
+自分好みにアレンジしやすいよう、機能は最小限にしてあります。
 
-## Available Scripts
+## できること
 
-In the project directory, you can run:
+- 単語の追加・編集・削除（単語 / 意味 / メモ）
+- フラッシュカードで学習（クリックで表裏を切り替え、前へ・次へ・シャッフル）
+- データの保存（初期設定はブラウザの localStorage。Firebase Firestore にも切り替え可）
 
-### `npm start`
+## 起動方法
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+npm start      # http://localhost:3000 で起動
+npm test       # テスト
+npm run build  # 本番用ビルド
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## フォルダ構成
 
-### `npm test`
+```
+src/
+├── config.js              # ★ アプリ設定（保存先・アプリ名）
+├── App.jsx                # 画面の切り替え・ログイン状態
+├── App.css                # ★ 見た目（:root の色を変えると全体が変わる）
+├── pages/
+│   ├── WordsPage.jsx      # 単語一覧・追加・編集ページ
+│   └── StudyPage.jsx      # 学習（フラッシュカード）ページ
+├── components/
+│   ├── WordForm.jsx       # 追加・編集フォーム
+│   ├── WordList.jsx       # 一覧表示
+│   └── Flashcard.jsx      # カード1枚
+├── hooks/
+│   ├── useWords.js        # 単語データの読み書き
+│   └── useAuth.js         # ログイン（firestore モードのみ）
+├── services/
+│   ├── wordStore.js       # 保存先の切り替え口
+│   ├── localWordStore.js  # localStorage 版
+│   └── firestoreWordStore.js # Firestore 版
+└── firebase/
+    └── config.js          # Firebase の初期化
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+データの流れは `ページ → useWords → wordStore → (localStorage / Firestore)` です。
+画面側は保存先を気にしなくてよいようになっています。
 
-### `npm run build`
+## Firebase（Firestore）に切り替える
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Firebase コンソールで **Authentication → Google** と **Firestore Database** を有効にする
+2. `src/config.js` の `STORAGE_MODE` を `"firestore"` に変更する
+3. Firestore のルール例（自分のデータだけ読み書きできる）:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/words/{wordId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## アレンジのヒント
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **項目を増やす**（例: 例文・品詞）: `WordForm.jsx` の `EMPTY_WORD` と入力欄、`WordList.jsx` / `Flashcard.jsx` の表示を追加
+- **画面を増やす**（例: テスト・統計）: `pages/` にファイルを作り、`App.jsx` の `PAGES` と分岐に追加
+- **覚えた / まだ を記録**: `StudyPage.jsx` にボタンを置き、`updateWord(id, { learned: true })` を呼ぶ
+- **デザイン変更**: `App.css` の `:root` の色から
