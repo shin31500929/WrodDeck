@@ -1,6 +1,6 @@
 # WordDeck（単語帳アプリ）
 
-React（Create React App）で作ったシンプルな単語帳アプリの枠組みです。
+React（Vite）で作ったシンプルな単語帳アプリの枠組みです。
 自分好みにアレンジしやすいよう、機能は最小限にしてあります。
 
 ## できること
@@ -15,7 +15,8 @@ React（Create React App）で作ったシンプルな単語帳アプリの枠�
 npm install
 npm start      # http://localhost:3000 で起動
 npm test       # テスト
-npm run build  # 本番用ビルド
+npm run build  # 本番用ビルド（build/ に出力）
+npm run preview # ビルド結果を確認
 ```
 
 ## フォルダ構成
